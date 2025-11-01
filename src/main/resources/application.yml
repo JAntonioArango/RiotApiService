@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: riot-api-service
+
+  # Redis Configuration - Updated for Docker
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}  # Default to localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000 # 5 minutes
+
+  # HTTP Client Configuration
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 10s
+
+# Riot API Configuration
+riot:
+  api:
+    key: ${RIOT_API_KEY}
+    base-url: https://na1.api.riotgames.com
+    rate-limit:
+      requests-per-second: 15
+      requests-per-two-minutes: 80
+
+# Server Configuration
+server:
+  port: 8080
+
+# Management/Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    com.example.riotapiservice: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
